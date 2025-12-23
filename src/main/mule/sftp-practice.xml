@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<mule xmlns:xml-module="http://www.mulesoft.org/schema/mule/xml-module" xmlns:ee="http://www.mulesoft.org/schema/mule/ee/core"
+	xmlns:sftp="http://www.mulesoft.org/schema/mule/sftp"
+	xmlns:http="http://www.mulesoft.org/schema/mule/http" xmlns="http://www.mulesoft.org/schema/mule/core" xmlns:doc="http://www.mulesoft.org/schema/mule/documentation" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd
+http://www.mulesoft.org/schema/mule/http http://www.mulesoft.org/schema/mule/http/current/mule-http.xsd
+http://www.mulesoft.org/schema/mule/sftp http://www.mulesoft.org/schema/mule/sftp/current/mule-sftp.xsd
+http://www.mulesoft.org/schema/mule/ee/core http://www.mulesoft.org/schema/mule/ee/core/current/mule-ee.xsd
+http://www.mulesoft.org/schema/mule/xml-module http://www.mulesoft.org/schema/mule/xml-module/current/mule-xml-module.xsd">
+	<http:listener-config name="HTTP_Listener_config" doc:name="HTTP Listener config" doc:id="017f60b9-f4af-49a6-b7f9-0623a8beb5e2" >
+		<http:listener-connection host="0.0.0.0" port="8081" />
+	</http:listener-config>
+	<sftp:config name="SFTP_Config" doc:name="SFTP Config" doc:id="d4aa8a6e-1bcd-4b58-8215-342f8090b128" >
+		<sftp:connection host="localhost" port="22" username="DELL" password="Nagesh@963." workingDir="/" />
+	</sftp:config>
+	<sftp:config name="SFTP_Config1" doc:name="SFTP Config" doc:id="d07f4cf4-13d5-4d88-ba6d-48ceda8df6ad" >
+		<sftp:connection host="localhost" port="22" username="DELL" password="Nagesh@963." workingDir="/" />
+	</sftp:config>
+	<flow name="sftp-practiceFlow" doc:id="eaa2bcea-c1fd-480c-8971-bb7428bd48f8" >
+		<http:listener doc:name="Listener" doc:id="28bd062e-1b8b-42e5-a019-ad7897bc24aa" config-ref="HTTP_Listener_config" path="/sftp"/>
+		<logger level="INFO" doc:name="Logger" doc:id="ec53c5e9-ff37-45ea-9535-d019beea1526" message="#[payload]"/>
+		<sftp:list doc:name="List" doc:id="492d79c0-75fb-4714-984c-43708bb4d8a9" config-ref="SFTP_Config" directoryPath='/C:/input'>
+			<sftp:matcher directories="EXCLUDE"/>
+		</sftp:list>
+		<logger level="INFO" doc:name="Logger" doc:id="edcf710e-a83f-40d8-857b-0704f219bf4d" message="#[payload]"/>
+	</flow>
+</mule>
